@@ -1,0 +1,18 @@
+{
+  "name": "seiko-antigravity-watch",
+  "version": "1.0.0",
+  "description": "Premium Seiko SRPH89K1 Watch Assembly Loading Animation Page",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx -y http-server -p 8080"
+  },
+  "keywords": [
+    "seiko",
+    "threejs",
+    "webgl",
+    "animation",
+    "exploded-view"
+  ],
+  "author": "Antigravity AI",
+  "license": "ISC"
+}

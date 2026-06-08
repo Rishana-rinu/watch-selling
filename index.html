@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seiko SRPH89K1 - Premium Automatic Watch</title>
+    <!-- Premium Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Premium Header/Navbar -->
+    <header class="header">
+        <div class="header-container">
+            <a href="#" class="brand-logo">SEIKO</a>
+            <div class="nav-actions">
+                <button class="nav-icon-btn" aria-label="Search" id="searchBtn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                </button>
+                <button class="nav-icon-btn" aria-label="Cart" id="cartBtn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                    <span class="cart-count">1</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Split Layout Main Container -->
+    <main class="page-container">
+        
+        <!-- Left Column: The Antigravity Loading & Interactive 3D Canvas -->
+        <section class="viewer-column">
+            <!-- Loading Status overlay -->
+            <div class="loading-overlay" id="loadingOverlay">
+                <div class="loading-info">
+                    <h2 class="loading-title">ANTIGRAVITY ASSEMBLY</h2>
+                    <p class="loading-subtitle">Calibre 4R35 Automatic Movement</p>
+                    <div class="loading-progress-container">
+                        <div class="loading-progress-bar" id="progressBar"></div>
+                    </div>
+                    <span class="loading-percentage" id="progressText">0%</span>
+                </div>
+            </div>
+
+            <!-- WebGL Canvas Container -->
+            <div class="canvas-container" id="canvasContainer">
+                <!-- Canvas will be dynamically injected here -->
+            </div>
+
+            <!-- Visual Flare Overlay -->
+            <div class="lens-flare" id="lensFlare"></div>
+
+            <!-- Interactive 3D Controls -->
+            <div class="viewer-controls" id="viewerControls">
+                <div class="control-row">
+                    <button class="control-btn active" id="btnAssemble">Assemble</button>
+                    <button class="control-btn" id="btnExplode">Explode</button>
+                </div>
+                <div class="slider-row">
+                    <label for="assemblySlider" class="slider-label">Explode Level</label>
+                    <input type="range" id="assemblySlider" min="0" max="100" value="0" class="premium-slider">
+                </div>
+                <p class="viewer-instruction">Click & drag to rotate watch | Scroll to zoom</p>
+            </div>
+        </section>
+
+        <!-- Right Column: Sticky Product Info Card -->
+        <section class="info-column">
+            <div class="sticky-card">
+                
+                <!-- Product Identity -->
+                <div class="product-header">
+                    <span class="product-badge">PRESAGE COLLECTION</span>
+                    <h1 class="product-title">Seiko SRPH89K1</h1>
+                    <p class="product-tagline">Deep Emerald Automatic Chronometer</p>
+                    
+                    <div class="product-rating">
+                        <div class="stars">
+                            <span class="star active">&#9733;</span>
+                            <span class="star active">&#9733;</span>
+                            <span class="star active">&#9733;</span>
+                            <span class="star active">&#9733;</span>
+                            <span class="star active">&#9733;</span>
+                        </div>
+                        <span class="rating-text">(4.9 out of 5 from 124 reviews)</span>
+                    </div>
+                </div>
+
+                <!-- Price and Offers Card -->
+                <div class="pricing-card">
+                    <div class="price-row">
+                        <span class="current-price">₹26,500</span>
+                        <span class="mrp-price">₹31,000</span>
+                        <span class="discount-badge">15% OFF</span>
+                    </div>
+                    <p class="emi-info">Or pay <strong>₹8,833/month</strong> for 3 months with 0% interest EMI</p>
+                    
+                    <div class="price-tags">
+                        <span class="tag">Free Express Shipping</span>
+                        <span class="tag">Tax Included</span>
+                    </div>
+                </div>
+
+                <!-- Call to Action Buttons -->
+                <div class="action-buttons">
+                    <button class="btn btn-primary" id="btnBuyNow">
+                        <span>Buy Now</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </button>
+                    <button class="btn btn-secondary" id="btnAddToCart">Add to Cart</button>
+                </div>
+
+                <!-- Pincode Checker -->
+                <div class="pincode-checker">
+                    <h3 class="section-subtitle">Check Availability</h3>
+                    <div class="pincode-input-wrapper">
+                        <input type="text" id="pincodeInput" placeholder="Enter Pincode (e.g. 400001)" maxlength="6" aria-label="Pincode Check">
+                        <button id="pincodeCheckBtn">Check</button>
+                    </div>
+                    <p class="pincode-feedback" id="pincodeFeedback"></p>
+                </div>
+
+                <!-- Dynamic Info Tabs -->
+                <div class="tabs-container">
+                    <div class="tab-headers">
+                        <button class="tab-header-btn active" data-tab="whyItIsSpecial">Why It's Special</button>
+                        <button class="tab-header-btn" data-tab="specifications">Specifications</button>
+                        <button class="tab-header-btn" data-tab="warranty">Warranty</button>
+                        <button class="tab-header-btn" data-tab="delivery">Delivery</button>
+                    </div>
+                    
+                    <div class="tab-contents">
+                        <!-- Tab: Why It's Special -->
+                        <div class="tab-content active" id="whyItIsSpecial">
+                            <div class="collapsible-content" id="descCollapsible">
+                                <p>The Seiko SRPH89K1 is a visual masterpiece belonging to the Presage line, drawing inspiration from high-end cocktails and mechanical excellence. Its standout feature is the vibrant emerald green dial with a radial sunburst finish that plays beautifully with the light, creating a "floating jewel" appearance on the wrist.</p>
+                                <div class="expanded-only">
+                                    <p>Encased in robust 41.2mm surgical-grade stainless steel with fine brushed and polished facets, it offers a distinct luxury feel. Powered by the legendary in-house Calibre 4R35 automatic movement, it boasts a 41-hour power reserve, hacking seconds, and manual winding, visible through the exhibition case back. This watch is the perfect synergy of classic Japanese horology and sophisticated contemporary design.</p>
+                                </div>
+                            </div>
+                            <button class="read-more-btn" id="btnReadMore">Read More</button>
+                        </div>
+
+                        <!-- Tab: Specifications -->
+                        <div class="tab-content" id="specifications">
+                            <ul class="specs-list">
+                                <li>
+                                    <span class="spec-label">Movement Type</span>
+                                    <span class="spec-value highlight-spec">Automatic (Self-winding, Calibre 4R35)</span>
+                                </li>
+                                <li>
+                                    <span class="spec-label">Case Material</span>
+                                    <span class="spec-value highlight-spec">Stainless Steel (Fine Brushed)</span>
+                                </li>
+                                <li>
+                                    <span class="spec-label">Water Resistance</span>
+                                    <span class="spec-value highlight-spec">100 Meters (10 Bar)</span>
+                                </li>
+                                <li>
+                                    <span class="spec-label">Power Reserve</span>
+                                    <span class="spec-value">Approx. 41 Hours</span>
+                                </li>
+                                <li>
+                                    <span class="spec-label">Jewels</span>
+                                    <span class="spec-value">23 Jewels</span>
+                                </li>
+                                <li>
+                                    <span class="spec-label">Dial Color</span>
+                                    <span class="spec-value">Sunburst Emerald Green</span>
+                                </li>
+                                <li>
+                                    <span class="spec-label">Glass Material</span>
+                                    <span class="spec-value">Hardlex Crystal with Beveled Edges</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Tab: Warranty -->
+                        <div class="tab-content" id="warranty">
+                            <p>This Seiko SRPH89K1 watch comes with a <strong>2-Year International Brand Warranty</strong> from the date of purchase.</p>
+                            <p>Warranty covers any manufacturing defect in the movement, hands, or dial. A warranty booklet stamped by an authorized dealer is included in the premium presentation box.</p>
+                        </div>
+
+                        <!-- Tab: Delivery -->
+                        <div class="tab-content" id="delivery">
+                            <p>We provide **free, fully-insured delivery** globally. All orders are packed in signature luxury packaging and shipped via premium couriers (DHL / FedEx Express) within 24 hours.</p>
+                            <ul>
+                                <li>Metro Delivery: 2-3 Business Days</li>
+                                <li>Rest of World: 5-7 Business Days</li>
+                                <li>Sign-on-delivery required for security</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Offer Ribbon Marquee Ticker -->
+    <div class="offer-ribbon">
+        <div class="marquee-track">
+            <div class="marquee-content">
+                <span>EXCLUSIVE OFFER: USE CODE <strong class="promo-code">VISATCL</strong> FOR 10% OFF ON VISA CARDS</span>
+                <span class="separator">/</span>
+                <span>LIMITED TIME: USE CODE <strong class="promo-code">RBLINSIGNIA</strong> FOR 12% CASHBACK ON RBL INSIGNIA CARDS</span>
+                <span class="separator">/</span>
+                <span>COMPLIMENTARY SEIKO WATCH LEATHER WINDER WITH EVERY PURCHASE</span>
+                <span class="separator">/</span>
+                <span>EXCLUSIVE OFFER: USE CODE <strong class="promo-code">VISATCL</strong> FOR 10% OFF ON VISA CARDS</span>
+                <span class="separator">/</span>
+                <span>LIMITED TIME: USE CODE <strong class="promo-code">RBLINSIGNIA</strong> FOR 12% CASHBACK ON RBL INSIGNIA CARDS</span>
+                <span class="separator">/</span>
+                <span>COMPLIMENTARY SEIKO WATCH LEATHER WINDER WITH EVERY PURCHASE</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <!-- Three.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- OrbitControls -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <!-- GSAP for Smooth Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <!-- Main UI logic and Three.js application script -->
+    <script src="animation.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
